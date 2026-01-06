@@ -1,0 +1,208 @@
+SQL> select first_name,age from students where
+  2  age between 20 and 22
+  3  ;
+
+FIRST_NAME                  AGE                                                 
+-------------------- ----------                                                 
+Alice                        20                                                 
+Brian                        21                                                 
+David                        22                                                 
+Francis                      21                                                 
+Grace                        20                                                 
+Henry                        22                                                 
+Ivy                          21                                                 
+James                        22                                                 
+Kevin                        20                                                 
+Mary                         21                                                 
+Nancy                        22                                                 
+
+FIRST_NAME                  AGE                                                 
+-------------------- ----------                                                 
+Oscar                        20                                                 
+Peter                        21                                                 
+Quinn                        22                                                 
+
+14 rows selected.
+
+SQL> -- in is like a shorthand of or
+SQL> where crs_id = 101 or crs_id = 102;
+SP2-0734: unknown command beginning "where crs_..." - rest of line ignored.
+SQL> select * from students
+  2  where age > 20 and crs_id = 101;
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+         2 Brian                Kamau                                           
+brian.kamau@student.uni.ac.ke                      CS2026-002                   
+        21        101                                                           
+                                                                                
+        16 Peter                Chege                                           
+peter.chege@student.uni.ac.ke                      CS2026-005                   
+        21        101                                                           
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+                                                                                
+
+SQL> select * from students
+  2  
+SQL> 
+SQL> --IN works on ONE column at a time.
+SQL> select *
+  2  from students
+  3  where age > 20
+  4  and crs_id in (101, 102, 103);
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+         2 Brian                Kamau                                           
+brian.kamau@student.uni.ac.ke                      CS2026-002                   
+        21        101                                                           
+                                                                                
+         4 David                Mwangi                                          
+david.mwangi@student.uni.ac.ke                     CS2026-004                   
+        22        102                                                           
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+                                                                                
+        16 Peter                Chege                                           
+peter.chege@student.uni.ac.ke                      CS2026-005                   
+        21        101                                                           
+                                                                                
+
+SQL> -- like find matching
+SQL> select  * from lecturers
+  2  where first_name like 'A%'; -- %this means anything
+  3  ;
+where first_name like 'A%'; -- %this means anything
+                          *
+ERROR at line 2:
+ORA-00911: invalid character 
+
+
+SQL> select  * from lecturers
+  2  where first_name like 'A%';
+
+no rows selected
+
+SQL> select * from lectrurers;
+select * from lectrurers
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select * from lecturers;
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         1 Ike                  Njoroge              njoroge@uni.ac.ke          
+12-MAY-75                                                                       
+                                                                                
+         2 Lia                  Mwangi               lia.mwangi@uni.ac.ke       
+20-JUL-80                                                                       
+                                                                                
+         3 Sam                  Kimani               sam.kimani@uni.ac.ke       
+15-FEB-82                                                                       
+                                                                                
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         4 John                 Mutua                john.mutua@uni.ac.ke       
+10-NOV-78                                                                       
+                                                                                
+         5 Mary                 Chebet               mry.chebet@uni.ac.ke       
+25-AUG-85                                                                       
+                                                                                
+         6 Paul                 Ochieng              ochieng@uni.ac.ke          
+05-MAR-79                                                                       
+                                                                                
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         7 Grace                Wambui               grc.wambui@uni.ac.ke       
+18-SEP-83                                                                       
+                                                                                
+
+7 rows selected.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> where first_name like 'S%';
+SP2-0734: unknown command beginning "where firs..." - rest of line ignored.
+SQL> select  * from lecturers
+  2  where first_name like 'S%';
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         3 Sam                  Kimani               sam.kimani@uni.ac.ke       
+15-FEB-82                                                                       
+                                                                                
+
+SQL> select  * from lecturers
+  2  where first_name like 'M%';
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         5 Mary                 Chebet               mry.chebet@uni.ac.ke       
+25-AUG-85                                                                       
+                                                                                
+
+SQL> select  * from lecturers
+  2  where first_name like '%M';
+
+no rows selected
+
+SQL> select  * from lecturers
+  2  where first_name like '%m';
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         3 Sam                  Kimani               sam.kimani@uni.ac.ke       
+15-FEB-82                                                                       
+                                                                                
+
+SQL> select  * from lecturers
+  2  where first_name like '__m';
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         3 Sam                  Kimani               sam.kimani@uni.ac.ke       
+15-FEB-82                                                                       
+                                                                                
+
+SQL> -- % means anything  while __ is resticted  like either two three ,each dash represents a character.
+SQL> spool off;

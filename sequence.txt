@@ -1,0 +1,219 @@
+SQL> -- sequence generates numbers automatically and is independent on the table..
+SQL> --creating a simple sequence
+SQL> create sequence stud.seq
+  2  start with 1
+  3  increment by 1;
+create sequence stud.seq
+                *
+ERROR at line 1:
+ORA-01917: user or role '' does not exist 
+
+
+SQL> create sequence stud_seq
+  2  start with 1
+  3  increment by 1;
+
+Sequence created.
+
+SQL> -- minvalue max value.. and cycle
+SQL> -- minvalue Maximum number the sequence can reach.
+SQL> 
+SQL> -- maxvalue Maximum number the sequence can reach.
+SQL> -- minvalue Minimum number the sequence can start from.
+SQL> -- cycle If set, sequence restarts after reaching MAXVALUE.
+SQL>  -- no cycle Sequence stops at MAXVALUE.
+SQL> create sequence st_seq
+  2  start with 1
+  3  increment by 1
+  4  minvalue 1
+  5  maxvalue 4
+  6  cycle;
+create sequence st_seq
+*
+ERROR at line 1:
+ORA-04013: number to CACHE must be less than one cycle 
+
+
+SQL> create sequence st_seq
+  2  start with 1
+  3  increment by 1
+  4  minvalue 1
+  5  maxvalue 4
+  6  cycle
+  7  NOCACHE;
+
+Sequence created.
+
+SQL> -- nocache does not cache any numbers but one can cache using CACHE 'number of values to be cached'.
+SQL> create table cached
+  2  ( cac_id number constraint cac_id_pk primary key;)
+  3  
+SQL> 
+SQL> create table cached
+  2  ( cac_id number constraint cac_id_pk primary key)
+  3  ;
+
+Table created.
+
+SQL> insert into cached
+  2  values(st_seq.nexval)
+  3  ;
+values(st_seq.nexval)
+              *
+ERROR at line 2:
+ORA-00984: column not allowed here 
+
+
+SQL> insert into cached
+  2  values(st_seq.nextval);
+
+1 row created.
+
+SQL> insert into cached
+  2  values(st_seq.nextval);
+
+1 row created.
+
+SQL> insert into cached
+  2  values(st_seq.nextval);
+
+1 row created.
+
+SQL> insert into cached
+  2  values(st_seq.nextval);
+
+1 row created.
+
+SQL> insert into cached
+  2  values(st_seq.nextval);
+insert into cached
+*
+ERROR at line 1:
+ORA-00001: unique constraint (IT2026.CAC_ID_PK) violated 
+
+
+SQL> insert into cached
+  2  values(st_seq.nextval);
+insert into cached
+*
+ERROR at line 1:
+ORA-00001: unique constraint (IT2026.CAC_ID_PK) violated 
+
+
+SQL> select * from cached;
+
+    CAC_ID                                                                      
+----------                                                                      
+         1                                                                      
+         2                                                                      
+         3                                                                      
+         4                                                                      
+
+SQL> alter table cached
+  2  drop constraint cac_id_pk primary key;
+drop constraint cac_id_pk primary key
+                          *
+ERROR at line 2:
+ORA-01735: invalid ALTER TABLE option 
+
+
+SQL> alter table cached
+  2  drop constraint cac_id_pk ;
+
+Table altered.
+
+SQL> insert into cached
+  2  values(st_seq.nextval);
+
+1 row created.
+
+SQL> insert into cached
+  2  values(st_seq.nextval);
+
+1 row created.
+
+SQL> insert into cached
+  2  values(st_seq.nextval);
+
+1 row created.
+
+SQL> select * from cached
+  2  ;
+
+    CAC_ID                                                                      
+----------                                                                      
+         1                                                                      
+         2                                                                      
+         3                                                                      
+         4                                                                      
+         3                                                                      
+         4                                                                      
+         1                                                                      
+
+7 rows selected.
+
+SQL> insert into cached
+  2  values(st_seq.nextval);
+
+1 row created.
+
+SQL> insert into cached
+  2  values(st_seq.nextval);
+
+1 row created.
+
+SQL> select * from cached;
+
+    CAC_ID                                                                      
+----------                                                                      
+         1                                                                      
+         2                                                                      
+         3                                                                      
+         4                                                                      
+         3                                                                      
+         4                                                                      
+         1                                                                      
+         2                                                                      
+         3                                                                      
+
+9 rows selected.
+
+SQL> -- so for thei of cysle afete the first cycle then the values are not arraged orderly
+SQL> insert into cached
+  2  values(st_seq.curval);
+values(st_seq.curval)
+              *
+ERROR at line 2:
+ORA-00984: column not allowed here 
+
+
+SQL> insert into cached
+  2  values(st_seq.currval);
+
+1 row created.
+
+SQL> insert into cached
+  2  values(st_seq.currval);
+
+1 row created.
+
+SQL> select * from cached;
+
+    CAC_ID                                                                      
+----------                                                                      
+         1                                                                      
+         2                                                                      
+         3                                                                      
+         4                                                                      
+         3                                                                      
+         4                                                                      
+         1                                                                      
+         2                                                                      
+         3                                                                      
+         3                                                                      
+         3                                                                      
+
+11 rows selected.
+
+SQL> -- nextval and currval
+SQL> spool off

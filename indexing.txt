@@ -1,0 +1,114 @@
+SQL> -- It helps the database find rows faster without scanning the whole table therefore Speeds up SELECT
+SQL> -- type of index
+SQL> -- single column
+SQL> create index index_id
+  2  on students(stud_id);
+on students(stud_id)
+            *
+ERROR at line 2:
+ORA-00904: "STUD_ID": invalid identifier 
+
+
+SQL> desc students
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ STUDENT_ID                                NOT NULL NUMBER
+ FIRST_NAME                                         VARCHAR2(20)
+ LAST_NAME                                          VARCHAR2(20)
+ EMAIL                                              VARCHAR2(50)
+ REG_NUMBER                                         VARCHAR2(20)
+ AGE                                                NUMBER
+ CRS_ID                                             NUMBER
+
+SQL> create index index_id
+  2  on students(student_id);
+on students(student_id)
+            *
+ERROR at line 2:
+ORA-01408: such column list already indexed 
+
+
+SQL> create index index_name
+  2  on students(first_name);
+
+Index created.
+
+SQL> -- composite index (multi_column)
+SQL> create index index_student_course
+  2  on students(age,crs_id);
+
+Index created.
+
+SQL> -- Unique index , Ensures the column(s) have unique values.
+SQL> create UNIQUE index index_email
+  2  on students(email);
+on students(email)
+            *
+ERROR at line 2:
+ORA-01408: such column list already indexed 
+
+
+SQL> create UNIQUE index index_email
+  2  on lecturers(email);
+on lecturers(email)
+             *
+ERROR at line 2:
+ORA-01408: such column list already indexed 
+
+
+SQL> -- to see the indexes created we run
+SQL> select index_name,table_name,uniqueness
+  2  from user_idexes;
+from user_idexes
+     *
+ERROR at line 2:
+ORA-00942: table or view does not exist 
+
+
+SQL> SELECT index_name, table_name, uniqueness
+  2  FROM user_indexes;
+
+INDEX_NAME                     TABLE_NAME                     UNIQUENES         
+------------------------------ ------------------------------ ---------         
+UNIT_ID_PK                     UNITS                          UNIQUE            
+UNIT_CODE_UK                   UNITS                          UNIQUE            
+STUD_ID_PK                     STUDENTS                       UNIQUE            
+EML_UK                         STUDENTS                       UNIQUE            
+REG_NUMBER_UK                  STUDENTS                       UNIQUE            
+INDEX_NAME                     STUDENTS                       NONUNIQUE         
+INDEX_STUDENT_COURSE           STUDENTS                       NONUNIQUE         
+SCHOOL_ID_PK                   SCHOOLS                        UNIQUE            
+LEC_ID_PK                      LECTURERS                      UNIQUE            
+EMAIL_UK                       LECTURERS                      UNIQUE            
+SD_ID_PK                       GRP_STUDENTS3                  UNIQUE            
+
+INDEX_NAME                     TABLE_NAME                     UNIQUENES         
+------------------------------ ------------------------------ ---------         
+STD_ID_PK                      GRP_STUDENTS2                  UNIQUE            
+DEPT_ID_PK                     DEPARTMENT                     UNIQUE            
+CRS_ID_PK                      COURSES                        UNIQUE            
+
+14 rows selected.
+
+SQL> SELECT * FROM students WHERE student_name = 'Quinn';
+SELECT * FROM students WHERE student_name = 'Quinn'
+                             *
+ERROR at line 1:
+ORA-00904: "STUDENT_NAME": invalid identifier 
+
+
+SQL> SELECT * FROM students WHERE first_name = 'Quinn';
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+        17 Quinn                Njuguna                                         
+quinn.njuguna@student.uni.ac.ke                    BA2026-005                   
+        22        201                                                           
+                                                                                
+
+SQL> -- makes quering faster;
+SQL> spool off

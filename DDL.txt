@@ -1,0 +1,178 @@
+DDL -DATA DEFINITION LANGUAGE
+SQL> -- DDL statements auto-commit. That means as soon as you run them, changes are permanent in the database.
+SQL> 
+SQL> --No need for COMMIT after a DDL statement.
+
+SQL> --CREATE
+SQL> create table school(
+  2  school_id number ,
+  3  sch_name varchar2(20),
+  4  code number);
+
+Table created.
+
+
+SQL>  -- ======ALTER
+SQL> -- ADD a column
+SQL> alter table school
+  2  add address varchar2(20);
+
+Table altered.
+
+
+SQL> -- MODIFY a column
+SQL> -- we change the datatype of address from varchar2 to number using modify
+SQL> alter table school
+  2  modify address number(20);
+
+Table altered.
+
+
+SQL> --Define default value for a new column
+S
+SQL> create table departments
+  2  (dep_id number,
+  3  dept_name varchar2(20));
+
+Table created.
+
+
+
+SQL>-- specify in parenthesis
+
+SQL> alter table school
+  2  add constraint school_id_pk primary key(school_id);
+
+Table altered.
+
+SQL> alter table departments
+  2  add sch_id number(20);
+
+Table altered.
+
+
+
+SQL> alter table departments
+  2  add constraint schl_id_fk foreign key(sch_id) references school(school_id);
+
+Table altered.
+
+SQL> --Drop a column from a table
+SQL> alter table departments
+  2  drop column dept_name;
+
+Table altered.
+
+SQL> desc departments;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ DEP_ID                                             NUMBER
+ SCH_ID                                             NUMBER(20)
+
+SQL> -- RENAME
+SQL> alter table school
+  2  rename column code to sch_code;
+
+Table altered.
+
+SQL> -- renaming the table
+SQL> rename school to schools
+  2  ;
+
+Table renamed.
+
+SQL> desc school
+ERROR:
+ORA-04043: object school does not exist --TABLE IS ALREADY RENAMED 
+
+
+SQL> desc schools
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ SCHOOL_ID                                 NOT NULL NUMBER
+ SCH_NAME                                           VARCHAR2(20)
+ SCH_CODE                                           NUMBER
+ ADDRESS                                            NUMBER(20)
+
+SQL> -- drop table
+SQL> drop table schools;
+drop table schools
+           *
+ERROR at line 1:
+ORA-02449: unique/primary keys in table referenced by foreign keys 
+
+
+SQL> -- so one cannot drop a table that is referenced to another table
+SQL>  drop table departments;
+
+Table dropped.
+
+SQL> -- so we an now drop schools
+SQL> rollback;
+
+Rollback complete.
+
+SQL> desc departments;
+ERROR:
+ORA-04043: object departments does not exist 
+
+
+SQL> --so rollback can't restore table departments since it ddl command
+SQL> alter table schools
+  2  modify address varchar2(50);
+
+Table altered.
+
+SQL> insert into schools values (1, 'St. Mary High', 101, 'P.O. Box 123, Nairobi');
+
+1 row created.
+
+SQL> insert into schools values (2, 'Green Valley Academy', 102, 'P.O. Box 456, Kisumu');
+
+1 row created.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> -- after insert we commit cause its dml
+SQL> select * from schools;
+
+ SCHOOL_ID SCH_NAME               SCH_CODE                                      
+---------- -------------------- ----------                                      
+ADDRESS                                                                         
+--------------------------------------------------                              
+         1 St. Mary High               101                                      
+P.O. Box 123, Nairobi                                                           
+                                                                                
+         2 Green Valley Academy        102                                      
+P.O. Box 456, Kisumu                                                            
+                                                                                
+
+SQL> -- truncate is to delete  rows in a table
+SQL> truncate table schools;
+
+Table truncated.
+
+SQL> select * from schools;
+
+no rows selected
+
+SQL> -- COMMENT
+
+SQL> comment on table schools
+  2  is "school near us"
+  3  ;
+is "school near us" -- Single quotation
+   *
+ERROR at line 2:
+ORA-01780: string literal required 
+
+
+SQL> comment on table schools
+  2  is 'school near us'
+  3  ;
+
+Comment created.
+
+SQL> spool off

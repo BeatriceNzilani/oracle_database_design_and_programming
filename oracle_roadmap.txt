@@ -1,0 +1,275 @@
+ORACLE DATABASE & SQL LEARNING ROADMAP
+1. Basic Concepts
+
+What is a Database – collection of organized data.
+
+Tables – the basic storage unit.
+
+Rows & Columns – rows = records, columns = fields.
+
+Primary Keys / Foreign Keys – unique identifiers and relationships.
+
+Data Types – VARCHAR2, CHAR, NUMBER, DATE, CLOB, BLOB.
+
+Constraints – NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK.
+
+2. Basic SQL Statements
+Data Definition Language (DDL) – structure of tables
+
+CREATE TABLE
+
+ALTER TABLE
+
+DROP TABLE
+
+TRUNCATE TABLE
+
+COMMENT ON
+
+Data Manipulation Language (DML) – managing data
+
+INSERT INTO
+
+UPDATE
+
+DELETE FROM
+
+MERGE INTO
+
+Transaction Control Language (TCL)
+
+COMMIT – save changes
+
+ROLLBACK – undo changes
+
+SAVEPOINT – mark a point to rollback to
+
+Data Control Language (DCL)
+
+GRANT – give permissions
+
+REVOKE – remove permissions
+
+3. Retrieving Data
+3.1 SELECT Statement
+
+SELECT * FROM table; – get all columns
+
+SELECT col1, col2 FROM table; – choose columns
+
+SELECT DISTINCT col FROM table; – remove duplicates
+
+Using aliases: SELECT first_name AS "First Name" FROM students;
+
+4. Filtering Data – WHERE Clause
+
+Comparison operators: =, >, >=, <, <=, <>
+
+Logical operators: AND, OR, NOT
+
+BETWEEN … AND
+
+IN (list)
+
+LIKE (patterns)
+
+IS NULL / IS NOT NULL
+
+5. Sorting Data – ORDER BY
+
+Ascending / Descending: ORDER BY col ASC/DESC
+
+Multi-column sorting: ORDER BY col1 DESC, col2 ASC
+
+6. Arithmetic Operations
+
+Operators: + - * /
+
+Use BODMAS in expressions
+
+Examples:
+
+SELECT salary, salary + 500 FROM employees;
+SELECT 12*(salary + 700) FROM employees;
+
+7. Grouping Data – GROUP BY & HAVING
+
+Aggregate functions: COUNT, SUM, AVG, MAX, MIN, STDDEV, VARIANCE
+
+GROUP BY – summarize data by column(s)
+
+HAVING – filter grouped data
+
+Examples:
+
+SELECT crs_id, COUNT(*) FROM students GROUP BY crs_id;
+SELECT dept_id, AVG(salary) FROM employees GROUP BY dept_id HAVING AVG(salary) > 20000;
+
+8. Joining Tables
+
+INNER JOIN – only matching rows
+
+LEFT JOIN / RIGHT JOIN – include unmatched rows from one table
+
+FULL OUTER JOIN – include all rows
+
+NATURAL JOIN – join on common column names
+
+USING clause – specify column names
+
+CROSS JOIN – Cartesian product
+
+9. Subqueries / Nested Queries
+
+Single-row subqueries: used in WHERE clause
+
+Multiple-row subqueries: IN, EXISTS
+
+Correlated subqueries – reference outer query
+
+Example:
+
+SELECT first_name FROM students WHERE crs_id IN (SELECT crs_id FROM courses WHERE dept_id=1);
+
+10. Sequences & Auto-increment IDs
+
+Create a sequence to generate unique numbers:
+
+CREATE SEQUENCE stud_seq START WITH 1 INCREMENT BY 1 NOCYCLE;
+
+
+Use stud_seq.NEXTVAL in INSERT statements
+
+11. Indexes
+
+Improve query performance
+
+Single-column or composite indexes:
+
+CREATE INDEX idx_students_email ON students(email);
+
+
+Drop indexes: DROP INDEX idx_name;
+
+12. Views
+
+Logical tables based on one or more tables
+
+CREATE VIEW view_name AS SELECT …
+
+Modify: CREATE OR REPLACE VIEW …
+
+Drop: DROP VIEW view_name;
+
+13. Advanced Constraints
+
+Not Null, Unique, Primary Key, Foreign Key, Check
+
+Table-level constraints
+
+Column-level constraints
+
+Referential integrity rules
+
+14. Data Dictionary & Metadata Queries
+
+User views: USER_TABLES, USER_CONSTRAINTS
+
+DBA views: DBA_TABLES, DBA_USERS
+
+Example:
+
+SELECT table_name FROM user_tables;
+SELECT * FROM user_constraints WHERE table_name='STUDENTS';
+
+15. Functions in SQL
+15.1 Character Functions
+
+UPPER(), LOWER(), INITCAP(), CONCAT(), SUBSTR(), LENGTH(), TRIM()
+
+15.2 Number Functions
+
+ROUND(), TRUNC(), MOD()
+
+15.3 Date Functions
+
+SYSDATE, ADD_MONTHS, MONTHS_BETWEEN, NEXT_DAY, LAST_DAY
+
+16. DML Tricks
+
+INSERT using SELECT:
+
+INSERT INTO employees_copy SELECT * FROM employees;
+
+
+UPDATE with arithmetic:
+
+UPDATE employees SET salary = salary * 1.1 WHERE dept_id = 10;
+
+
+DELETE with conditions
+
+17. Logical Operators & Complex WHERE
+
+AND, OR, NOT, IN, EXISTS, LIKE, IS NULL
+
+Combine multiple conditions
+
+18. Transaction Control Practice
+
+COMMIT, ROLLBACK, SAVEPOINT
+
+Example:
+
+SAVEPOINT before_update;
+UPDATE students SET age = age + 1;
+ROLLBACK TO before_update;
+COMMIT;
+
+19. Reporting & Advanced Queries
+
+Aggregates with GROUP BY and HAVING
+
+Joins with conditions
+
+Ranking: ROW_NUMBER(), RANK(), DENSE_RANK()
+
+Analytical functions: LEAD(), LAG(), NTILE()
+
+Example:
+
+SELECT student_id, crs_id, ROW_NUMBER() OVER (PARTITION BY crs_id ORDER BY age) AS rank FROM students;
+
+20. Bonus – Extras
+
+Synonyms – alternative table names
+
+Materialized views – precomputed results
+
+PL/SQL basics (procedures, functions, triggers)
+
+Partitioning, clustering for large databases
+
+✅ Suggested Learning Order (From Simple to Hard)
+
+Basic concepts → Data types → Constraints
+
+CREATE, ALTER, DROP → DESC
+
+INSERT, UPDATE, DELETE → COMMIT, ROLLBACK
+
+SELECT → WHERE → ORDER BY → DISTINCT
+
+Arithmetic operations → Aliases → Functions
+
+GROUP BY → Aggregate functions → HAVING
+
+Joins → Subqueries → Nested queries
+
+Indexes → Sequences → Views
+
+Advanced constraints → Transactions
+
+Reporting → Analytical functions → Ranking
+
+Synonyms, Materialized views, PL/SQL basics

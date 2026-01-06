@@ -1,0 +1,92 @@
+SQL> -- either arrange asceding or desceding;
+SQL> select  * from lecturers
+  2  order by age;
+order by age
+         *
+ERROR at line 2:
+ORA-00904: "AGE": invalid identifier 
+
+
+SQL> select  * from lecturers
+  2  order by DOB;
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         1 Ike                  Njoroge              njoroge@uni.ac.ke          
+12-MAY-75                                                                       
+                                                                                
+         4 John                 Mutua                john.mutua@uni.ac.ke       
+10-NOV-78                                                                       
+                                                                                
+         6 Paul                 Ochieng              ochieng@uni.ac.ke          
+05-MAR-79                                                                       
+                                                                                
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         2 Lia                  Mwangi               lia.mwangi@uni.ac.ke       
+20-JUL-80                                                                       
+                                                                                
+         3 Sam                  Kimani               sam.kimani@uni.ac.ke       
+15-FEB-82                                                                       
+                                                                                
+         7 Grace                Wambui               grc.wambui@uni.ac.ke       
+18-SEP-83                                                                       
+                                                                                
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         5 Mary                 Chebet               mry.chebet@uni.ac.ke       
+25-AUG-85                                                                       
+                                                                                
+
+7 rows selected.
+
+SQL> select  * from lecturers
+  2  order by DOB DESC;
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         5 Mary                 Chebet               mry.chebet@uni.ac.ke       
+25-AUG-85                                                                       
+                                                                                
+         7 Grace                Wambui               grc.wambui@uni.ac.ke       
+18-SEP-83                                                                       
+                                                                                
+         3 Sam                  Kimani               sam.kimani@uni.ac.ke       
+15-FEB-82                                                                       
+                                                                                
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         2 Lia                  Mwangi               lia.mwangi@uni.ac.ke       
+20-JUL-80                                                                       
+                                                                                
+         6 Paul                 Ochieng              ochieng@uni.ac.ke          
+05-MAR-79                                                                       
+                                                                                
+         4 John                 Mutua                john.mutua@uni.ac.ke       
+10-NOV-78                                                                       
+                                                                                
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         1 Ike                  Njoroge              njoroge@uni.ac.ke          
+12-MAY-75                                                                       
+                                                                                
+
+7 rows selected.
+
+SQL> SPOOL OFF;

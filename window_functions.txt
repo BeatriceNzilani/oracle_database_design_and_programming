@@ -1,0 +1,10 @@
+SQL> --  CHARACTER FUNCTION
+SQL>  select concat(first_name,' ' ,last_name) "Full Name"
+  2  from students;
+ select concat(first_name,' ' ,last_name) "Full Name"
+        *
+ERROR at line 1:
+ORA-00909: invalid number of arguments 
+
+
+SQL> spool "C:\Users\HomePC\Desktop\4.1\database_design_and_admin\oracle_sql\functions.txt"

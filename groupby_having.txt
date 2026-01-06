@@ -1,0 +1,187 @@
+SQL> select crs_id,max(age) from studnets;
+select crs_id,max(age) from studnets
+                            *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select crs_id,max(age) from studnets
+  2  group by (crs_id)
+  3  having crs_id<200;
+select crs_id,max(age) from studnets
+                            *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select crs_id,max(age) from students
+  2  group by (crs_id)
+  3  having crs_id<200;
+
+    CRS_ID   MAX(AGE)                                                           
+---------- ----------                                                           
+       102         22                                                           
+       101         21                                                           
+
+SQL> select * from grp_students3;
+
+STUDENT_ID STUDENT_NAME         GENDER COURSE                      AGE          
+---------- -------------------- ------ -------------------- ----------          
+     MARKS                                                                      
+----------                                                                      
+         1 Alice                Female Computer Science             20          
+        65                                                                      
+                                                                                
+         2 Brian                Male   Computer Science             21          
+        75                                                                      
+                                                                                
+         3 Catherine            Female Business                     22          
+        80                                                                      
+                                                                                
+
+STUDENT_ID STUDENT_NAME         GENDER COURSE                      AGE          
+---------- -------------------- ------ -------------------- ----------          
+     MARKS                                                                      
+----------                                                                      
+         4 David                Male   Business                     23          
+        70                                                                      
+                                                                                
+         5 Evelyn               Female Engineering                  21          
+        90                                                                      
+                                                                                
+         6 Francis              Male   Engineering                  22          
+        85                                                                      
+                                                                                
+
+6 rows selected.
+
+SQL> select * from grp_students3
+  2  select * from grp_students3
+  3  
+SQL> select gender,min(marks) from grp_students3
+  2  group by gender
+  3  ;
+
+GENDER MIN(MARKS)                                                               
+------ ----------                                                               
+Male           70                                                               
+Female         65                                                               
+
+SQL> select gender,min(marks) from grp_students3
+  2  group by gender
+  3  having gender ='Male';
+
+GENDER MIN(MARKS)                                                               
+------ ----------                                                               
+Male           70                                                               
+
+SQL> SELECT course, COUNT(*) AS total_females
+  2  FROM grp_students3
+  3  WHERE gender = 'Female'
+  4  GROUP BY course
+  5  HAVING COUNT(*) > 1;
+
+no rows selected
+
+SQL> SELECT gender, COUNT(*) AS total_students
+  2  FROM grp_students3
+  3  WHERE course LIKE 'C%'       -- filters rows first
+  4  GROUP BY gender              -- groups by gender
+  5  HAVING COUNT(*) > 1;         -- filters groups
+  6  
+SQL> 
+SQL> SELECT gender, COUNT(*) AS total_students
+  2  FROM grp_students3
+  3  WHERE course LIKE 'C%'
+  4  GROUP BY gender
+  5  HAVING COUNT(*) > 1;
+
+no rows selected
+
+SQL> select * from grp_students3;
+
+STUDENT_ID STUDENT_NAME         GENDER COURSE                      AGE          
+---------- -------------------- ------ -------------------- ----------          
+     MARKS                                                                      
+----------                                                                      
+         1 Alice                Female Computer Science             20          
+        65                                                                      
+                                                                                
+         2 Brian                Male   Computer Science             21          
+        75                                                                      
+                                                                                
+         3 Catherine            Female Business                     22          
+        80                                                                      
+                                                                                
+
+STUDENT_ID STUDENT_NAME         GENDER COURSE                      AGE          
+---------- -------------------- ------ -------------------- ----------          
+     MARKS                                                                      
+----------                                                                      
+         4 David                Male   Business                     23          
+        70                                                                      
+                                                                                
+         5 Evelyn               Female Engineering                  21          
+        90                                                                      
+                                                                                
+         6 Francis              Male   Engineering                  22          
+        85                                                                      
+                                                                                
+
+6 rows selected.
+
+SQL> SELECT gender, COUNT(*) AS total_students
+  2  FROM grp_students3
+  3  WHERE course LIKE 'C%'
+  4  GROUP BY gender
+  5  HAVING COUNT(*) > 0;
+
+GENDER TOTAL_STUDENTS                                                           
+------ --------------                                                           
+Male                1                                                           
+Female              1                                                           
+
+SQL> select * from grp_students3;
+
+STUDENT_ID STUDENT_NAME         GENDER COURSE                      AGE          
+---------- -------------------- ------ -------------------- ----------          
+     MARKS                                                                      
+----------                                                                      
+         1 Alice                Female Computer Science             20          
+        65                                                                      
+                                                                                
+         2 Brian                Male   Computer Science             21          
+        75                                                                      
+                                                                                
+         3 Catherine            Female Business                     22          
+        80                                                                      
+                                                                                
+
+STUDENT_ID STUDENT_NAME         GENDER COURSE                      AGE          
+---------- -------------------- ------ -------------------- ----------          
+     MARKS                                                                      
+----------                                                                      
+         4 David                Male   Business                     23          
+        70                                                                      
+                                                                                
+         5 Evelyn               Female Engineering                  21          
+        90                                                                      
+                                                                                
+         6 Francis              Male   Engineering                  22          
+        85                                                                      
+                                                                                
+
+6 rows selected.
+
+SQL> SELECT gender, COUNT(*) AS total_students
+  2  FROM grp_students3
+  3  WHERE course LIKE 'E%'
+  4  GROUP BY gender
+  5  HAVING COUNT(*) > 0;
+
+GENDER TOTAL_STUDENTS                                                           
+------ --------------                                                           
+Male                1                                                           
+Female              1                                                           
+
+SQL> spool off

@@ -1,0 +1,866 @@
+SQL> -- STRING FUNCTIONS
+SQL>  select concat(first_name,last_name) "Full Name"
+  2  FROM students;
+
+Full Name                                                                       
+----------------------------------------                                        
+AliceWanjiru                                                                    
+BrianKamau                                                                      
+CatherineNjeri                                                                  
+DavidMwangi                                                                     
+FrancisKiptoo                                                                   
+GraceAchieng                                                                    
+HenryOdhiambo                                                                   
+IvyNdegwa                                                                       
+JamesMuthoni                                                                    
+KevinMaina                                                                      
+MaryNyambura                                                                    
+
+Full Name                                                                       
+----------------------------------------                                        
+NancyKaranja                                                                    
+OscarMwangi                                                                     
+PeterChege                                                                      
+QuinnNjuguna                                                                    
+
+15 rows selected.
+
+SQL>  select concat(first_name,' ',last_name) "Full Name"
+  2  from students;
+ select concat(first_name,' ',last_name) "Full Name"
+        *
+ERROR at line 1:
+ORA-00909: invalid number of arguments 
+
+
+SQL>  select concat(first_name, Character Functions' ',last_name) "Full Name"
+  2  
+SQL> select  first_name || ' ' || last_name "Full Name"
+  2  from students;
+
+Full Name                                                                       
+-----------------------------------------                                       
+Alice Wanjiru                                                                   
+Brian Kamau                                                                     
+Catherine Njeri                                                                 
+David Mwangi                                                                    
+Francis Kiptoo                                                                  
+Grace Achieng                                                                   
+Henry Odhiambo                                                                  
+Ivy Ndegwa                                                                      
+James Muthoni                                                                   
+Kevin Maina                                                                     
+Mary Nyambura                                                                   
+
+Full Name                                                                       
+-----------------------------------------                                       
+Nancy Karanja                                                                   
+Oscar Mwangi                                                                    
+Peter Chege                                                                     
+Quinn Njuguna                                                                   
+
+15 rows selected.
+
+SQL>  -- || is a concatenating operator in oracle
+SQL>  select concat(first_name, last_name) "Full Name"
+  2  from students;
+
+Full Name                                                                       
+----------------------------------------                                        
+AliceWanjiru                                                                    
+BrianKamau                                                                      
+CatherineNjeri                                                                  
+DavidMwangi                                                                     
+FrancisKiptoo                                                                   
+GraceAchieng                                                                    
+HenryOdhiambo                                                                   
+IvyNdegwa                                                                       
+JamesMuthoni                                                                    
+KevinMaina                                                                      
+MaryNyambura                                                                    
+
+Full Name                                                                       
+----------------------------------------                                        
+NancyKaranja                                                                    
+OscarMwangi                                                                     
+PeterChege                                                                      
+QuinnNjuguna                                                                    
+
+15 rows selected.
+
+SQL> trim()
+SP2-0042: unknown command "trim()" - rest of line ignored.
+SQL> -- TRIM() removes unwanted space
+SQL> select trim(first_name) from students
+  2  where rownum <2;
+
+TRIM(FIRST_NAME)                                                                
+--------------------                                                            
+Alice                                                                           
+
+SQL> select upper(first_name) from students
+  2  where rownum <2;
+
+UPPER(FIRST_NAME)                                                               
+--------------------                                                            
+ALICE                                                                           
+
+SQL> select lower(first_name) from students
+  2  where rownum <2;
+
+LOWER(FIRST_NAME)                                                               
+--------------------                                                            
+alice                                                                           
+
+SQL> select length(first_name) from students
+  2  where rownum <2;
+
+LENGTH(FIRST_NAME)                                                              
+------------------                                                              
+                 5                                                              
+
+SQL> -- substring()
+SQL> --Syntax: SUBSTR(string, start_position, length)
+SQL>  SUBSTR('computer', 1, 3)
+SP2-0734: unknown command beginning "SUBSTR('co..." - rest of line ignored.
+SQL> select  SUBSTR('computer', 1, 3);
+select  SUBSTR('computer', 1, 3)
+                               *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select  SUBSTR('computer', 1,3);
+select  SUBSTR('computer', 1,3)
+                              *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select  SUBSTR('computer', 1,3) from dual;
+
+SUB                                                                             
+---                                                                             
+com                                                                             
+
+SQL> -- dual is a dummy table provided and one can use or test without needing an actual table;
+SQL> select 'hello 2020' from dual;
+
+'HELLO2020                                                                      
+----------                                                                      
+hello 2020                                                                      
+
+SQL> select SYSDATE  from dual;
+
+SYSDATE                                                                         
+---------                                                                       
+06-JAN-26                                                                       
+
+SQL> -- REPLACE()
+SQL> select replace ('Ann Wanjiru' ,'Ann', 'Rose') from dual;
+
+REPLACE('ANN                                                                    
+------------                                                                    
+Rose Wanjiru                                                                    
+
+SQL> select initcap('fay') from dual;
+
+INI                                                                             
+---                                                                             
+Fay                                                                             
+
+SQL> -- Number Functions
+SQL> -- ABS
+SQL> --returns a positive value of a number
+SQL> select abs(-90) from dual;
+
+  ABS(-90)                                                                      
+----------                                                                      
+        90                                                                      
+
+SQL> select abs(90) from dual;
+
+   ABS(90)                                                                      
+----------                                                                      
+        90                                                                      
+
+SQL> -- Ceiling
+SQL> -- Rounds a number up to the nearest integer.
+SQL> select ceil(2.4) from dual;
+
+ CEIL(2.4)                                                                      
+----------                                                                      
+         3                                                                      
+
+SQL> select ceil(8.9) from dual;
+
+ CEIL(8.9)                                                                      
+----------                                                                      
+         9                                                                      
+
+SQL> -- Rounds a number down to the nearest integer.
+SQL> select floor(8.9) from dual;
+
+FLOOR(8.9)                                                                      
+----------                                                                      
+         8                                                                      
+
+SQL> select floor(2.4) from dual;
+
+FLOOR(2.4)                                                                      
+----------                                                                      
+         2                                                                      
+
+SQL> -- ROUND(x, n) - Round n is the number of decimal places
+SQL> select round(5.899 ,2) from dual;
+
+ROUND(5.899,2)                                                                  
+--------------                                                                  
+           5.9                                                                  
+
+SQL> select round(5.899 ,0) from dual;
+
+ROUND(5.899,0)                                                                  
+--------------                                                                  
+             6                                                                  
+
+SQL> -- TRUNC(x, n) - Truncate no rounding off
+SQL> select trunc(5.899 ,0) from dual;
+
+TRUNC(5.899,0)                                                                  
+--------------                                                                  
+             5                                                                  
+
+SQL> select trunc(5.899 ,2) from dual;
+
+TRUNC(5.899,2)                                                                  
+--------------                                                                  
+          5.89                                                                  
+
+SQL> -- MOD(x, y) - Modulus (gives the reminder after division)
+SQL> select mod(7,3) from dual;
+
+  MOD(7,3)                                                                      
+----------                                                                      
+         1                                                                      
+
+SQL> select mod(12,3) from dual;
+
+ MOD(12,3)                                                                      
+----------                                                                      
+         0                                                                      
+
+SQL> select mod(14,3) from dual;
+
+ MOD(14,3)                                                                      
+----------                                                                      
+         2                                                                      
+
+SQL> -- POWER(x, y) - Power (x to the power of 3)
+SQL> select power(12,3) from dual;
+
+POWER(12,3)                                                                     
+-----------                                                                     
+       1728                                                                     
+
+SQL> select power(2,3) from dual;
+
+POWER(2,3)                                                                      
+----------                                                                      
+         8                                                                      
+
+SQL> -- SQRT(x) - Square Root
+SQL> SELECT SQRT(16) FROM dual;
+
+  SQRT(16)                                                                      
+----------                                                                      
+         4                                                                      
+
+SQL> SELECT SQRT(89) FROM dual;
+
+  SQRT(89)                                                                      
+----------                                                                      
+9.43398113                                                                      
+
+SQL> -- Date functions
+SQL> select SYSDATE from dual;
+
+SYSDATE                                                                         
+---------                                                                       
+06-JAN-26                                                                       
+
+SQL> add_month
+SP2-0042: unknown command "add_month" - rest of line ignored.
+SQL> -- ADD MONTH
+SQL> select ADD_MONTH(SYSDATE,3) from dual;
+select ADD_MONTH(SYSDATE,3) from dual
+       *
+ERROR at line 1:
+ORA-00904: "ADD_MONTH": invalid identifier 
+
+
+SQL> select ADD_MONTHS(SYSDATE,3) from dual;
+
+ADD_MONTH                                                                       
+---------                                                                       
+06-APR-26                                                                       
+
+SQL> select ADD_MONTHS(SYSDATE,-3) from dual;
+
+ADD_MONTH                                                                       
+---------                                                                       
+06-OCT-25                                                                       
+
+SQL> -- THIS subtracts
+SQL> SELECT MONTHS_BETWEEN(TO_DATE('31-DEC-2026','DD-MON-YYYY'), SYSDATE) FROM dual;
+
+MONTHS_BETWEEN(TO_DATE('31-DEC-2026','DD-MON-YYYY'),SYSDATE)                    
+------------------------------------------------------------                    
+                                                   11.787105                    
+
+SQL> -- Example: 11.83 months
+SQL> -- next day(date,day(
+SQL> SELECT NEXT_DAY(SYSDATE, 'FRIDAY') FROM dual;
+
+NEXT_DAY(                                                                       
+---------                                                                       
+09-JAN-26                                                                       
+
+SQL> -- last date
+SQL> SELECT LAST_DAY(SYSDATE) FROM dual;
+
+LAST_DAY(                                                                       
+---------                                                                       
+31-JAN-26                                                                       
+
+SQL> -- Returns the last day of the month for a given date.
+SQL> SELECT first_name,
+  2         last_name,
+  3         TRUNC(MONTHS_BETWEEN(SYSDATE, dob)/12) AS age
+  4  FROM lecturers;
+
+FIRST_NAME           LAST_NAME                   AGE                            
+-------------------- -------------------- ----------                            
+Ike                  Njoroge                      50                            
+Lia                  Mwangi                       45                            
+Sam                  Kimani                       43                            
+John                 Mutua                        47                            
+Mary                 Chebet                       40                            
+Paul                 Ochieng                      46                            
+Grace                Wambui                       42                            
+
+7 rows selected.
+
+SQL> SELECT first_name,
+  2         last_name,
+  3         TRUNC(MONTHS_BETWEEN(SYSDATE, to_date('7-JAN-2025')/12) AS age
+  4  FROM DUAL;
+       TRUNC(MONTHS_BETWEEN(SYSDATE, to_date('7-JAN-2025')/12) AS age
+                                                               *
+ERROR at line 3:
+ORA-00907: missing right parenthesis 
+
+
+SQL> SELECT
+  2  
+SQL> 
+SQL> SELEC TRUNC(MONTHS_BETWEEN(SYSDATE, dob)/12) AS age FROM DUAL;
+SP2-0734: unknown command beginning "SELEC TRUN..." - rest of line ignored.
+SQL> SELECT TRUNC(MONTHS_BETWEEN(SYSDATE, dob)/12) AS age FROM DUAL;
+SELECT TRUNC(MONTHS_BETWEEN(SYSDATE, dob)/12) AS age FROM DUAL
+                                     *
+ERROR at line 1:
+ORA-00904: "DOB": invalid identifier 
+
+
+SQL>   SELECT TRUNC(MONTHS_BETWEEN(SYSDATE, to_date('7-JAN-2005')/12) AS age FROM DUAL
+  2  ;
+  SELECT TRUNC(MONTHS_BETWEEN(SYSDATE, to_date('7-JAN-2005')/12) AS age FROM DUAL
+                                                                 *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> SELECT TRUNC(MONTHS_BETWEEN(SYSDATE, TO_DATE('07-JAN-2005','DD-MON-YYYY')) / 12) AS age
+  2  FROM DUAL;
+
+       AGE                                                                      
+----------                                                                      
+        20                                                                      
+
+SQL> -- WINDOW FUNCTIONS
+SQL> -- CREATE TABLE accounts (
+SQL>     acc_id NUMBER PRIMARY KEY,
+SP2-0003: Ill-formed ACCEPT command starting as PRIMARY KEY,
+SQL>     name VARCHAR2(20),
+SP2-0734: unknown command beginning "name VARCH..." - rest of line ignored.
+SQL>     balance NUMBER
+SP2-0734: unknown command beginning "balance NU..." - rest of line ignored.
+SQL> CREATE TABLE WINDOW
+  2  (
+  3  NUMBERS_FUNCTIONS
+  4  
+SQL> 
+SQL> CREATE TABLE WINDOW
+  2  (
+  3  NUMBERS_FUNCTION NUMBER(5))'
+  4  NUMBERS_FUNCTION NUMBER(5))'
+  5  
+SQL> 
+SQL> CREATE TABLE WINDOW
+  2  (
+  3  NUMBERS_FUNCTION NUMBER(5));
+
+Table created.
+
+SQL> INSERT INTO WINDOWS
+  2  VALUES(
+  3  1);
+INSERT INTO WINDOWS
+            *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> INSERT INTO WINDOW
+  2  VALUES (1);
+
+1 row created.
+
+SQL> INSERT INTO WINDOW
+  2  VALUES (2);
+
+1 row created.
+
+SQL> CREATE SEQUENCE WIN_SEQ
+  2  start with 3
+  3  increment by 1;
+
+Sequence created.
+
+SQL> insert into window(win_seq.nextval);
+insert into window(win_seq.nextval)
+                                  *
+ERROR at line 1:
+ORA-00926: missing VALUES keyword 
+
+
+SQL> insert into window('win_seq.nextval');
+insert into window('win_seq.nextval')
+                   *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword 
+
+
+SQL> insert into window('WIN_SEQ.nextval');
+insert into window('WIN_SEQ.nextval')
+                   *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword 
+
+
+SQL> insert into window VALUES ('WIN_SEQ.nextval');
+insert into window VALUES ('WIN_SEQ.nextval')
+                           *
+ERROR at line 1:
+ORA-01722: invalid number 
+
+
+SQL> insert into window VALUES (WIN_SEQ.nextval);
+
+1 row created.
+
+SQL> insert into window VALUES (WIN_SEQ.nextval);
+
+1 row created.
+
+SQL> insert into window VALUES (WIN_SEQ.nextval);
+
+1 row created.
+
+SQL> insert into window VALUES (WIN_SEQ.CURRval);
+
+1 row created.
+
+SQL> insert into window VALUES (WIN_SEQ.nextval);
+
+1 row created.
+
+SQL> insert into window VALUES (WIN_SEQ.CURRval);
+
+1 row created.
+
+SQL> insert into window VALUES (WIN_SEQ.CURRval);
+
+1 row created.
+
+SQL> SELECT * FROM WINDOW;
+
+NUMBERS_FUNCTION                                                                
+----------------                                                                
+               1                                                                
+               2                                                                
+               3                                                                
+               4                                                                
+               5                                                                
+               5                                                                
+               6                                                                
+               6                                                                
+               6                                                                
+
+9 rows selected.
+
+SQL> -- ROW NUMBER -gives each row a unique  identifier
+SQL> -- Rank -ranks rows with ties but skips
+SQL> -- Dense rank ranks rows with ties but no gaps   1,2,3
+SQL> -- NTILE(n) 
+SQL> 
+SQL> select row_number() over() from window;
+select row_number() over() from window
+       *
+ERROR at line 1:
+ORA-30485: missing ORDER BY expression in the window specification 
+
+
+SQL> truncate window;
+truncate window
+              *
+ERROR at line 1:
+ORA-03290: Invalid truncate command - missing CLUSTER or TABLE keyword 
+
+
+SQL> truncate table window;
+
+Table truncated.
+
+SQL> SELECT * FROM WINDOW;
+
+no rows selected
+
+SQL> alter table window
+  2  add gender varchar2(1);
+
+Table altered.
+
+SQL> insert into window(win_seq.nextval,'F');
+insert into window(win_seq.nextval,'F')
+                                   *
+ERROR at line 1:
+ORA-01747: invalid user.table.column, table.column, or column specification 
+
+
+SQL> DESC WINDOW
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ NUMBERS_FUNCTION                                   NUMBER(5)
+ GENDER                                             VARCHAR2(1)
+
+SQL> insert into window(win_seq.nextval,'F');
+insert into window(win_seq.nextval,'F')
+                                   *
+ERROR at line 1:
+ORA-01747: invalid user.table.column, table.column, or column specification 
+
+
+SQL> insert into window VALUES (win_seq.nextval,'F');
+
+1 row created.
+
+SQL> insert into window VALUES (win_seq.nextval,'M');
+
+1 row created.
+
+SQL> insert into window VALUES (win_seq.nextval,'F');
+
+1 row created.
+
+SQL> insert into window VALUES (win_seq.CURRval,'F');
+
+1 row created.
+
+SQL> insert into window VALUES (win_seq.NEXTval,'F');
+
+1 row created.
+
+SQL> insert into window VALUES (win_seq.NEXTval,'M');
+
+1 row created.
+
+SQL> insert into window VALUES (win_seq.CURRval,'M');
+
+1 row created.
+
+SQL> SLECT * FROM WINDOW;
+SP2-0734: unknown command beginning "SLECT * FR..." - rest of line ignored.
+SQL> SELECT * FROM WINDOW;
+
+NUMBERS_FUNCTION G                                                              
+---------------- -                                                              
+               7 F                                                              
+               8 M                                                              
+               9 F                                                              
+               9 F                                                              
+              10 F                                                              
+              11 M                                                              
+              11 M                                                              
+
+7 rows selected.
+
+SQL> insert into window(win_seq.nextval,'F');
+insert into window(win_seq.nextval,'F')
+                                   *
+ERROR at line 1:
+ORA-01747: invalid user.table.column, table.column, or column specification 
+
+
+SQL> insert into window VALUES (win_seq.nextval,'F');
+
+1 row created.
+
+SQL> insert into window VALUES (win_seq.nextval,'F');
+
+1 row created.
+
+SQL> insert into window VALUES (win_seq.CURRval,'F');
+
+1 row created.
+
+SQL> insert into window VALUES (win_seq.CURRval,'F');
+
+1 row created.
+
+SQL> Select row_number() over(order by gender) from window;
+
+ROW_NUMBER()OVER(ORDERBYGENDER)                                                 
+-------------------------------                                                 
+                              1                                                 
+                              2                                                 
+                              3                                                 
+                              4                                                 
+                              5                                                 
+                              6                                                 
+                              7                                                 
+                              8                                                 
+                              9                                                 
+                             10                                                 
+                             11                                                 
+
+11 rows selected.
+
+SQL> Select ,gender row_number() over(order by gender) AS ROW_NUMBER from window;
+Select ,gender row_number() over(order by gender) AS ROW_NUMBER from window
+       *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> Select gender, row_number() over(order by gender) AS ROW_NUMBER from window;
+
+G ROW_NUMBER                                                                    
+- ----------                                                                    
+F          1                                                                    
+F          2                                                                    
+F          3                                                                    
+F          4                                                                    
+F          5                                                                    
+F          6                                                                    
+F          7                                                                    
+F          8                                                                    
+M          9                                                                    
+M         10                                                                    
+M         11                                                                    
+
+11 rows selected.
+
+SQL> Select gender, RANK() over(order by gender) AS ROW_NUMBER from window;
+
+G ROW_NUMBER                                                                    
+- ----------                                                                    
+F          1                                                                    
+F          1                                                                    
+F          1                                                                    
+F          1                                                                    
+F          1                                                                    
+F          1                                                                    
+F          1                                                                    
+F          1                                                                    
+M          9                                                                    
+M          9                                                                    
+M          9                                                                    
+
+11 rows selected.
+
+SQL> Select NUMBER_FUNCTIONS, RANK() over(order by gender) AS ROW_NUMBER from window;
+Select NUMBER_FUNCTIONS, RANK() over(order by gender) AS ROW_NUMBER from window
+       *
+ERROR at line 1:
+ORA-00904: "NUMBER_FUNCTIONS": invalid identifier 
+
+
+SQL> Select NUMBER_FUNCTION, RANK() over(order by gender) AS ROW_NUMBER from window;
+Select NUMBER_FUNCTION, RANK() over(order by gender) AS ROW_NUMBER from window
+       *
+ERROR at line 1:
+ORA-00904: "NUMBER_FUNCTION": invalid identifier 
+
+
+SQL> Select NUMBERS_FUNCTION, RANK() over(order by gender) AS ROW_NUMBER from window;
+
+NUMBERS_FUNCTION ROW_NUMBER                                                     
+---------------- ----------                                                     
+              13          1                                                     
+              13          1                                                     
+               9          1                                                     
+               9          1                                                     
+              10          1                                                     
+              13          1                                                     
+               7          1                                                     
+              12          1                                                     
+              11          9                                                     
+               8          9                                                     
+              11          9                                                     
+
+11 rows selected.
+
+SQL> Select NUMBERS_FUNCTION, RANK() over(order by NUMBERS_FUNCTION) AS ROW_NUMBER from window;
+
+NUMBERS_FUNCTION ROW_NUMBER                                                     
+---------------- ----------                                                     
+               7          1                                                     
+               8          2                                                     
+               9          3                                                     
+               9          3                                                     
+              10          5                                                     
+              11          6                                                     
+              11          6                                                     
+              12          8                                                     
+              13          9                                                     
+              13          9                                                     
+              13          9                                                     
+
+11 rows selected.
+
+SQL> Select NUMBERS_FUNCTION, DENSE_RANK() over(order by NUMBERS_FUNCTION) AS ROW_NUMBER from window;
+
+NUMBERS_FUNCTION ROW_NUMBER                                                     
+---------------- ----------                                                     
+               7          1                                                     
+               8          2                                                     
+               9          3                                                     
+               9          3                                                     
+              10          4                                                     
+              11          5                                                     
+              11          5                                                     
+              12          6                                                     
+              13          7                                                     
+              13          7                                                     
+              13          7                                                     
+
+11 rows selected.
+
+SQL> Select NUMBERS_FUNCTION, LAG() over(order by NUMBERS_FUNCTION) AS ROW_NUMBER from window;
+Select NUMBERS_FUNCTION, LAG() over(order by NUMBERS_FUNCTION) AS ROW_NUMBER from window
+                         *
+ERROR at line 1:
+ORA-00909: invalid number of arguments 
+
+
+SQL> Select first_name ,marks,lag(marks,1) from students;
+Select first_name ,marks,lag(marks,1) from students
+                         *
+ERROR at line 1:
+ORA-30484: missing window specification for this function 
+
+
+SQL> Select first_name ,marks,lag(marks,1) over(order by marks) from students;
+Select first_name ,marks,lag(marks,1) over(order by marks) from students
+                                                    *
+ERROR at line 1:
+ORA-00904: "MARKS": invalid identifier 
+
+
+SQL> desc studenst
+ERROR:
+ORA-04043: object studenst does not exist 
+
+
+SQL> Select first_name ,marks,lag(marks,1) over(order by marks) from grp_students3;
+Select first_name ,marks,lag(marks,1) over(order by marks) from grp_students3
+       *
+ERROR at line 1:
+ORA-00904: "FIRST_NAME": invalid identifier 
+
+
+SQL> desc grp_students3
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ STUDENT_ID                                NOT NULL NUMBER(3)
+ STUDENT_NAME                                       VARCHAR2(20)
+ GENDER                                             VARCHAR2(6)
+ COURSE                                             VARCHAR2(20)
+ AGE                                                NUMBER(2)
+ MARKS                                              NUMBER(3)
+
+SQL> Select student_name ,marks,lag(marks,1) over(order by marks) from grp_students3;
+
+STUDENT_NAME              MARKS LAG(MARKS,1)OVER(ORDERBYMARKS)                  
+-------------------- ---------- ------------------------------                  
+Alice                        65                                                 
+David                        70                             65                  
+Brian                        75                             70                  
+Catherine                    80                             75                  
+Francis                      85                             80                  
+Evelyn                       90                             85                  
+
+6 rows selected.
+
+SQL> --  LAG() Select student_name ,marks,lead(marks,1) over(order by marks) from grp_students3;
+SQL> 
+SQL> Select student_name ,marks,lead(marks,1) over(order by marks) from grp_students3;
+
+STUDENT_NAME              MARKS LEAD(MARKS,1)OVER(ORDERBYMARKS)                 
+-------------------- ---------- -------------------------------                 
+Alice                        65                              70                 
+David                        70                              75                 
+Brian                        75                              80                 
+Catherine                    80                              85                 
+Francis                      85                              90                 
+Evelyn                       90                                                 
+
+6 rows selected.
+
+SQL> --  LAG() 
+SQL> select ntile(3) from lectures;
+select ntile(3) from lectures
+       *
+ERROR at line 1:
+ORA-30484: missing window specification for this function 
+
+
+SQL> Select student_name ,marks,ntile(3) over(order by marks) from grp_students3;
+
+STUDENT_NAME              MARKS NTILE(3)OVER(ORDERBYMARKS)                      
+-------------------- ---------- --------------------------                      
+Alice                        65                          1                      
+David                        70                          1                      
+Brian                        75                          2                      
+Catherine                    80                          2                      
+Francis                      85                          3                      
+Evelyn                       90                          3                      
+
+6 rows selected.
+
+SQL> Select student_name ,marks,ntile(3) over(order by marks)  as grouping from grp_students3;
+
+STUDENT_NAME              MARKS   GROUPING                                      
+-------------------- ---------- ----------                                      
+Alice                        65          1                                      
+David                        70          1                                      
+Brian                        75          2                                      
+Catherine                    80          2                                      
+Francis                      85          3                                      
+Evelyn                       90          3                                      
+
+6 rows selected.
+
+SQL> spool off;

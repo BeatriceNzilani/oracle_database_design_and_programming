@@ -1,0 +1,1 @@
+SQL> spool "C:\Users\HomePC\Desktop\4.1\database_design_and_admin\oracle_sql\comparison_arithmetic_and_logical operators.txt"

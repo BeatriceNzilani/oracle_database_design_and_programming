@@ -1,0 +1,194 @@
+SQL> -- DML Data manipulation language
+SQL> -- used to manage and interact with the dat within the tables
+SQL> -- INSERT - add data
+SQL> desc students
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ STUDENT_ID                                NOT NULL NUMBER
+ FIRST_NAME                                         VARCHAR2(20)
+ LAST_NAME                                          VARCHAR2(20)
+ EMAIL                                              VARCHAR2(50)
+ REG_NUMBER                                         VARCHAR2(20)
+ AGE                                                NUMBER
+ CRS_ID                                             NUMBER
+
+SQL> desc department
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ DEPT_ID                                   NOT NULL NUMBER(6)
+ DEPT_NAME                                          VARCHAR2(20)
+
+SQL> insert into department
+  2  values(5,"Hospitaity")
+  3  ;
+values(5,"Hospitaity")
+         *
+ERROR at line 2:
+ORA-00984: column not allowed here 
+
+
+SQL> insert into department
+  2  values(5,'Hospitaity');
+
+1 row created.
+
+SQL> -- Select -- to read data
+SQL> select * from  departments;
+select * from  departments
+               *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select * from  department;
+
+   DEPT_ID DEPT_NAME                                                            
+---------- --------------------                                                 
+         1 Computer Science                                                     
+         2 Bussiness study                                                      
+         3 Engineering                                                          
+         4 Nursing                                                              
+         5 Hospitaity                                                           
+
+SQL> slect first_name from lecturers;
+SP2-0734: unknown command beginning "slect firs..." - rest of line ignored.
+SQL> select first_name from lecturers;
+
+FIRST_NAME                                                                      
+--------------------                                                            
+Ike                                                                             
+Lia                                                                             
+Sam                                                                             
+John                                                                            
+Mary                                                                            
+Paul                                                                            
+Grace                                                                           
+
+7 rows selected.
+
+SQL> -- UPDATE - change data
+SQL> update table department
+  2  set dept_name ='Catering[
+  3  set dept_name ='Catering[
+  4  
+SQL> update table department
+  2  set dept_name ='Catering'
+  3  where dept_id =5;
+update table department
+       *
+ERROR at line 1:
+ORA-00903: invalid table name 
+
+
+SQL> update  department
+  2  set dept_name ='Catering'
+  3  where dept_id =5;
+
+1 row updated.
+
+SQL> -- in update we don't right column or table just update
+SQL> update lecturers
+  2  set first_name ='Ann'
+  3  where lec_id =4;
+
+1 row updated.
+
+SQL> select first_name from lecturers;
+
+FIRST_NAME                                                                      
+--------------------                                                            
+Ike                                                                             
+Lia                                                                             
+Sam                                                                             
+Ann                                                                             
+Mary                                                                            
+Paul                                                                            
+Grace                                                                           
+
+7 rows selected.
+
+SQL> -- Always use WHERE, or you update ALL rows.
+SQL> -- DELETE
+SQL> delete from students
+  2  where student_id = 22;
+
+0 rows deleted.
+
+SQL> delete from students
+  2  where age >22;
+
+5 rows deleted.
+
+SQL> rollback;
+
+Rollback complete.
+
+SQL> slect * from students where age>22;
+SP2-0734: unknown command beginning "slect * fr..." - rest of line ignored.
+SQL> select * from students where age>22;
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+         5 Evelyn               Omondi                                          
+evelyn.omondi@student.uni.ac.ke                    BA2026-001                   
+        23        201                                                           
+                                                                                
+        12 Lilian               Wanjiku                                         
+lilian.wanjiku@student.uni.ac.ke                   ENG2026-004                  
+        23        302                                                           
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+                                                                                
+        18 Rachel               Kimathi                                         
+rachel.kimathi@student.uni.ac.ke                   ENG2026-005                  
+        23        301                                                           
+                                                                                
+        19 Stephen              Gitau                                           
+stephen.gitau@student.uni.ac.ke                    ED2026-001                   
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+        34        302                                                           
+                                                                                
+        20 Tina                 Wambui                                          
+tina.wambui@student.uni.ac.ke                      NU2026-004                   
+        23        401                                                           
+                                                                                
+
+SQL> delete from students
+  2  where age >22;
+
+5 rows deleted.
+
+SQL> select * from students where age>22;
+
+no rows selected
+
+SQL> commit;
+
+Commit complete.
+
+SQL> -- COMMIT & ROLLBACK (VERY IMPORTANT)
+SQL> -- COMMIT & ROLLBACK
+SQL> -- Make changes permanent
+SQL> commit;
+
+Commit complete.
+
+SQL> Undo UNCOMMITTED changes after commit one cannot rollback;
+SP2-0734: unknown command beginning "Undo UNCOM..." - rest of line ignored.
+SQL> -- Undo UNCOMMITTED changes after commit one cannot rollback;
+SQL> spool off

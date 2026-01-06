@@ -1,0 +1,376 @@
+SQL> -- comparison like >,<,=,<>
+SQL> select * from students where age>=21;
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+         2 Brian                Kamau                                           
+brian.kamau@student.uni.ac.ke                      CS2026-002                   
+        21        101                                                           
+                                                                                
+         4 David                Mwangi                                          
+david.mwangi@student.uni.ac.ke                     CS2026-004                   
+        22        102                                                           
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+                                                                                
+         6 Francis              Kiptoo                                          
+francis.kiptoo@student.uni.ac.ke                   BA2026-002                   
+        21        201                                                           
+                                                                                
+         8 Henry                Odhiambo                                        
+henry.odhiambo@student.uni.ac.ke                   BA2026-004                   
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+        22        202                                                           
+                                                                                
+         9 Ivy                  Ndegwa                                          
+ivy.ndegwa@student.uni.ac.ke                       ENG2026-001                  
+        21        301                                                           
+                                                                                
+        10 James                Muthoni                                         
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+james.muthoni@student.uni.ac.ke                    ENG2026-002                  
+        22        301                                                           
+                                                                                
+        13 Mary                 Nyambura                                        
+mary.nyambura@student.uni.ac.ke                    NU2026-001                   
+        21        401                                                           
+                                                                                
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+        14 Nancy                Karanja                                         
+nancy.karanja@student.uni.ac.ke                    NU2026-002                   
+        22        401                                                           
+                                                                                
+        16 Peter                Chege                                           
+peter.chege@student.uni.ac.ke                      CS2026-005                   
+        21        101                                                           
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+                                                                                
+        17 Quinn                Njuguna                                         
+quinn.njuguna@student.uni.ac.ke                    BA2026-005                   
+        22        201                                                           
+                                                                                
+
+10 rows selected.
+
+SQL> select * from lecturers;
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         1 Ike                  Njoroge              njoroge@uni.ac.ke          
+12-MAY-75                                                                       
+                                                                                
+         2 Lia                  Mwangi               lia.mwangi@uni.ac.ke       
+20-JUL-80                                                                       
+                                                                                
+         3 Sam                  Kimani               sam.kimani@uni.ac.ke       
+15-FEB-82                                                                       
+                                                                                
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         4 John                 Mutua                john.mutua@uni.ac.ke       
+10-NOV-78                                                                       
+                                                                                
+         5 Mary                 Chebet               mry.chebet@uni.ac.ke       
+25-AUG-85                                                                       
+                                                                                
+         6 Paul                 Ochieng              ochieng@uni.ac.ke          
+05-MAR-79                                                                       
+                                                                                
+
+    LEC_ID FIRST_NAME           LAST_NAME            EMAIL                      
+---------- -------------------- -------------------- --------------------       
+DOB                                                                             
+---------                                                                       
+         7 Grace                Wambui               grc.wambui@uni.ac.ke       
+18-SEP-83                                                                       
+                                                                                
+
+7 rows selected.
+
+SQL> select  last_name from lecturers where DOB >= '25-MAR-79'
+  2  ;
+
+LAST_NAME                                                                       
+--------------------                                                            
+Mwangi                                                                          
+Kimani                                                                          
+Chebet                                                                          
+Wambui                                                                          
+
+SQL> -- <> OR != means not equal to
+SQL> 
+SQL> -- Arithmetic operators like *,+,-,/,% etc
+SQL> desc studenst;
+ERROR:
+ORA-04043: object studenst does not exist 
+
+
+SQL> desc students;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ STUDENT_ID                                NOT NULL NUMBER
+ FIRST_NAME                                         VARCHAR2(20)
+ LAST_NAME                                          VARCHAR2(20)
+ EMAIL                                              VARCHAR2(50)
+ REG_NUMBER                                         VARCHAR2(20)
+ AGE                                                NUMBER
+ CRS_ID                                             NUMBER
+
+SQL> select first_name ,age * 4 from students rownum<=5;
+select first_name ,age * 4 from students rownum<=5
+                                         *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> select first_name ,age * 4 from students where rownum<=5;
+
+FIRST_NAME                AGE*4                                                 
+-------------------- ----------                                                 
+Alice                        80                                                 
+Brian                        84                                                 
+Catherine                    76                                                 
+David                        88                                                 
+Francis                      84                                                 
+
+SQL> select first_name ,age/ 4 from students where rownum<=5;
+
+FIRST_NAME                AGE/4                                                 
+-------------------- ----------                                                 
+Alice                         5                                                 
+Brian                      5.25                                                 
+Catherine                  4.75                                                 
+David                       5.5                                                 
+Francis                    5.25                                                 
+
+SQL> select first_name ,(age/ 4)*5 from students where rownum<=5;
+
+FIRST_NAME            (AGE/4)*5                                                 
+-------------------- ----------                                                 
+Alice                        25                                                 
+Brian                     26.25                                                 
+Catherine                 23.75                                                 
+David                      27.5                                                 
+Francis                   26.25                                                 
+
+SQL> select first_name ,(age+4) from students where rownum<=5;
+
+FIRST_NAME              (AGE+4)                                                 
+-------------------- ----------                                                 
+Alice                        24                                                 
+Brian                        25                                                 
+Catherine                    23                                                 
+David                        26                                                 
+Francis                      25                                                 
+
+SQL> --NB: Use of BODMAS applies in arithmetic expressions
+SQL> logical operators AND ,OR,NOT
+SP2-0734: unknown command beginning "logical op..." - rest of line ignored.
+SQL> -- logical operators AND ,OR,NOT
+SQL> select * from students
+  2  where age > 20 and crs_id = 101;
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+         2 Brian                Kamau                                           
+brian.kamau@student.uni.ac.ke                      CS2026-002                   
+        21        101                                                           
+                                                                                
+        16 Peter                Chege                                           
+peter.chege@student.uni.ac.ke                      CS2026-005                   
+        21        101                                                           
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+                                                                                
+
+SQL> -- OR
+SQL> select * from students
+  2  where crs_id = 101 or crs_id = 102;
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+         1 Alice                Wanjiru                                         
+Wanjiru@s.uni.ac.ke                                CS2026-001                   
+        20        101                                                           
+                                                                                
+         2 Brian                Kamau                                           
+brian.kamau@student.uni.ac.ke                      CS2026-002                   
+        21        101                                                           
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+                                                                                
+         3 Catherine            Njeri                                           
+catherine.njeri@student.uni.ac.ke                  CS2026-003                   
+        19        102                                                           
+                                                                                
+         4 David                Mwangi                                          
+david.mwangi@student.uni.ac.ke                     CS2026-004                   
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+        22        102                                                           
+                                                                                
+        16 Peter                Chege                                           
+peter.chege@student.uni.ac.ke                      CS2026-005                   
+        21        101                                                           
+                                                                                
+
+SQL> select * from students
+  2  where not age = 20;
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+         2 Brian                Kamau                                           
+brian.kamau@student.uni.ac.ke                      CS2026-002                   
+        21        101                                                           
+                                                                                
+         3 Catherine            Njeri                                           
+catherine.njeri@student.uni.ac.ke                  CS2026-003                   
+        19        102                                                           
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+                                                                                
+         4 David                Mwangi                                          
+david.mwangi@student.uni.ac.ke                     CS2026-004                   
+        22        102                                                           
+                                                                                
+         6 Francis              Kiptoo                                          
+francis.kiptoo@student.uni.ac.ke                   BA2026-002                   
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+        21        201                                                           
+                                                                                
+         8 Henry                Odhiambo                                        
+henry.odhiambo@student.uni.ac.ke                   BA2026-004                   
+        22        202                                                           
+                                                                                
+         9 Ivy                  Ndegwa                                          
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+ivy.ndegwa@student.uni.ac.ke                       ENG2026-001                  
+        21        301                                                           
+                                                                                
+        10 James                Muthoni                                         
+james.muthoni@student.uni.ac.ke                    ENG2026-002                  
+        22        301                                                           
+                                                                                
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+        13 Mary                 Nyambura                                        
+mary.nyambura@student.uni.ac.ke                    NU2026-001                   
+        21        401                                                           
+                                                                                
+        14 Nancy                Karanja                                         
+nancy.karanja@student.uni.ac.ke                    NU2026-002                   
+        22        401                                                           
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+                                                                                
+        16 Peter                Chege                                           
+peter.chege@student.uni.ac.ke                      CS2026-005                   
+        21        101                                                           
+                                                                                
+        17 Quinn                Njuguna                                         
+quinn.njuguna@student.uni.ac.ke                    BA2026-005                   
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+        22        201                                                           
+                                                                                
+
+11 rows selected.
+
+SQL> SPOOL OFF

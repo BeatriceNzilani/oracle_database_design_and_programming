@@ -1,0 +1,183 @@
+SQL> -- a query inside another query.The inner query runs first, then its result is used by the outer query.
+SQL> select first_name from students
+  2  where age=select max(age) "maximum_age" from students;
+where age=select max(age) "maximum_age" from students
+          *
+ERROR at line 2:
+ORA-00936: missing expression 
+
+
+SQL> select first_name from students
+  2  where age=(select max(age) "maximum_age" from students);
+
+FIRST_NAME                                                                      
+--------------------                                                            
+David                                                                           
+Henry                                                                           
+James                                                                           
+Nancy                                                                           
+Quinn                                                                           
+
+SQL> select first_name form students
+  2  select first_name form students
+  3  
+SQL> select age form students
+  2  where first_name='David'
+  3  ;
+select age form students
+                *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select age from students
+  2  where first_name='David';
+
+       AGE                                                                      
+----------                                                                      
+        22                                                                      
+
+SQL> select age from students
+  2  where first_name='Quinn';
+
+       AGE                                                                      
+----------                                                                      
+        22                                                                      
+
+SQL> select student_name, age
+  2  from grp_students3
+  3  where age > (select avg(age) from grp_students3);
+
+STUDENT_NAME                AGE                                                 
+-------------------- ----------                                                 
+Catherine                    22                                                 
+David                        23                                                 
+Francis                      22                                                 
+
+SQL> -- MULTI-ROW Subquery (IN)
+SQL> select * from students where rownum<3;
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+         1 Alice                Wanjiru                                         
+Wanjiru@s.uni.ac.ke                                CS2026-001                   
+        20        101                                                           
+                                                                                
+         2 Brian                Kamau                                           
+brian.kamau@student.uni.ac.ke                      CS2026-002                   
+        21        101                                                           
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+                                                                                
+
+SQL> select * from students where rownum<5;
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+         1 Alice                Wanjiru                                         
+Wanjiru@s.uni.ac.ke                                CS2026-001                   
+        20        101                                                           
+                                                                                
+         2 Brian                Kamau                                           
+brian.kamau@student.uni.ac.ke                      CS2026-002                   
+        21        101                                                           
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+                                                                                
+         3 Catherine            Njeri                                           
+catherine.njeri@student.uni.ac.ke                  CS2026-003                   
+        19        102                                                           
+                                                                                
+         4 David                Mwangi                                          
+david.mwangi@student.uni.ac.ke                     CS2026-004                   
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+        22        102                                                           
+                                                                                
+
+SQL> -- IN
+SQL> select s.first_name ,c.crs_name
+  2  from students
+  3  s
+  4  where course name in (
+  5  selec
+  6  
+SQL> select s.first_name ,c.crs_name
+  2  from students s
+  3  from students
+  4  
+SQL> select s.first_name ,c.crs_name
+  2  from courses c
+  3  join students s on s.crs_id = c.crs_id
+  4   where crs_id =(select max(crs_id) from courses);
+ where crs_id =(select max(crs_id) from courses)
+       *
+ERROR at line 4:
+ORA-00918: column ambiguously defined 
+
+
+SQL> select s.first_name ,c.crs_name
+  2  from courses c
+  3  join students s on s.crs_id = c.crs_id
+  4   where c.crs_id =(select max(crs_id) from courses);
+
+FIRST_NAME           CRS_NAME                                                   
+-------------------- ------------------------------                             
+Mary                 BSc Nursing                                                
+Nancy                BSc Nursing                                                
+Oscar                BSc Nursing                                                
+
+SQL> select s.first_name ,c.crs_name
+  2  from courses c
+  3  join students s on s.crs_id = c.crs_id
+  4   where s.first_name =(select first_name from students );
+ where s.first_name =(select first_name from students )
+                      *
+ERROR at line 4:
+ORA-01427: single-row subquery returns more than one row 
+
+
+SQL> select s.first_name ,c.crs_name
+  2  from courses c
+  3  join students s on s.crs_id = c.crs_id
+  4   where s.first_name =(select first_name from students where fisrt_name like 'N%');
+ where s.first_name =(select first_name from students where fisrt_name like 'N%')
+                                                            *
+ERROR at line 4:
+ORA-00904: "FISRT_NAME": invalid identifier 
+
+
+SQL> select s.first_name ,c.crs_name
+  2  from courses c
+  3  join students s on s.crs_id = c.crs_id
+  4   where s.first_name =(select first_name from students where first_name like 'N%');
+
+FIRST_NAME           CRS_NAME                                                   
+-------------------- ------------------------------                             
+Nancy                BSc Nursing                                                
+
+SQL> -- so subqueries query within another query
+SQL> spool off

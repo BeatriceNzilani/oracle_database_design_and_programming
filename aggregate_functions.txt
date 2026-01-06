@@ -1,0 +1,35 @@
+SQL> select max(age) "Maximum",Min(age) "Minimum" from students;
+
+   Maximum    Minimum                                                           
+---------- ----------                                                           
+        22         19                                                           
+
+SQL> -- SUM
+SQL> select SUM(age) "Total_age"from students;
+
+ Total_age                                                                      
+----------                                                                      
+       314                                                                      
+
+SQL> -- average
+SQL> select avg(age) "Average_age"from students;
+
+Average_age                                                                     
+-----------                                                                     
+ 20.9333333                                                                     
+
+SQL> -- count
+SQL> -- counts number of rows;
+SQL> select count(age) from students;
+
+COUNT(AGE)                                                                      
+----------                                                                      
+        15                                                                      
+
+SQL> select count(*) from students;
+
+  COUNT(*)                                                                      
+----------                                                                      
+        15                                                                      
+
+SQL> spool off

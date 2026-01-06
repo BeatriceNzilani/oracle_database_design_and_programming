@@ -1,0 +1,25 @@
+SQL> -- view. A view is like a virtual table. It shows data from one or more tables.
+SQL> -- creting a view
+SQL> create view school_students
+  2  AS
+  3  select first_name, last_name, age
+  4  from students
+  5  where rownum <5;
+
+View created.
+
+SQL> select * from school_students;
+
+FIRST_NAME           LAST_NAME                   AGE                            
+-------------------- -------------------- ----------                            
+Alice                Wanjiru                      20                            
+Brian                Kamau                        21                            
+Catherine            Njeri                        19                            
+David                Mwangi                       22                            
+
+SQL> -- drop view school_students;
+SQL> drop view school_students;
+
+View dropped.
+
+SQL> spool off

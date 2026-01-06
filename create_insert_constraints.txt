@@ -1,0 +1,421 @@
+
+SQL*Plus: Release 11.2.0.2.0 Production on Sun Jan 4 16:19:03 2026
+
+Copyright (c) 1982, 2010, Oracle.  All rights reserved.
+
+SQL> connect system/tuk123;
+
+SQL> spool "C:\Users\HomePC\Desktop\4.1\database_design_and_admin\oracle_sql\learn_design.txt"
+SQL> -- creating a user and granting the necessary commands
+SQL> create user it26 identified by tuk123;
+
+User created.
+
+SQL> -- granting permissions  (data control language)
+
+
+SQL> create user it2026 identified by tuk123;
+
+User created.
+
+SQL> -- granting permissions  (data control language)
+SQL> grant create session to it2026;
+
+Grant succeeded.
+
+SQL> grant connect to it2026;
+
+Grant succeeded.
+
+SQL> -- to grant administrative permissions
+SQL> grant DBA to it2016;
+grant DBA to it2016
+             *
+ERROR at line 1:
+ORA-01917: user or role 'IT2016' does not exist
+
+
+SQL> grant DBA to it2026;
+
+Grant succeeded.
+
+SQL> connect it2026/tuk123;
+Connected.
+SQL> -- to remove the permission (DCL)
+
+SQL> revoke DBA from it2026;
+
+Revoke succeeded.
+
+
+SQL> revoke connect from it2026;
+
+Revoke succeeded.
+
+SQL> revoke create session from it2026;
+
+Revoke succeeded.
+
+SQL> -- to create again
+SQL> grant create session to it2026;
+
+Grant succeeded.
+
+SQL> grant connect to it2026;
+
+Grant succeeded.
+
+SQL> grant DBA to it2026;
+
+Grant succeeded.
+
+SQL> connect it2026/tuk123;
+Connected.
+SQL> -- to create table and constarints
+SQL> create table school (
+  2  sch_id number(6) constarint sch_id_pk primary key,
+  3  name varchar2(30) not null,
+  4
+SQL>
+SQL>
+SQL> create table department(
+  2  dept_id number(6) constraint dept_id_pk primary key,
+  3  dept_name varchar2(20));
+
+Table created.
+
+
+
+
+SQL> create table courses(
+  2  crs_id number(6) constraint crs_id_pk primary key,
+  3  crs_name varchar2(30) not null,
+  4  dept_id number(6),
+  5  constraint dept_id_fk foreign key(dept_id) references department(dept_id));
+
+Table created.
+
+
+SQL> create table lecturers (
+  2    lec_id  number(6) constraint lec_id_pk primary key,
+  3    first_name varchar2(20),
+  4    last_name varchar2(20),
+  5    email varchar2(50),
+  6    dob date,
+  7    constraint lecturers_email_uk unique(email)
+  8  );
+Table created.
+
+
+sql> create table units (
+  2    unit_id number(6) constraint unit_id_pk primary key,
+  3    unit_name varchar2(50) not null,
+  4    unit_code varchar2(20),
+  5    crs_id number(6),
+  6    lec_id number(6),
+  7    constraint units_code_uk unique(unit_code),
+  8    constraint crs_id_fk foreign key(crs_id) references courses(crs_id),
+  9    constraint lec_fk foreign key(lec_id) references lecturers(lec_id)
+ 10  );
+Table created.
+
+SQL> create table students (
+  2    student_id number(6) constraint stud_id_pk primary key,
+  3    first_name varchar2(20),
+  4    last_name  varchar2(20),
+  5    email varchar2(50),
+  6    reg_number varchar2(20),
+  7    age number,
+  8    crs_id number(6),
+  9    constraint student_email_uk unique(email),
+ 10    constraint reg_no_uk unique(reg_number),
+ 11    constraint course_id_fk foreign key(crs_id) references courses(crs_id)
+ 12    constraint chk_age check (age>16)
+ 13  );
+Table created.
+
+--======
+ inserting values
+
+--========
+
+SQL> desc students;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ STUDENT_ID                                NOT NULL NUMBER
+ FIRST_NAME                                         VARCHAR2(20)
+ LAST_NAME                                          VARCHAR2(20)
+ EMAIL                                              VARCHAR2(20)
+ REG_NUMBER                                         VARCHAR2(20)
+ AGE                                                NUMBER
+
+SQL> alter table students
+  2  add column crs_id;
+add column crs_id
+    *
+ERROR at line 2:
+ORA-00904: : invalid identifier 
+
+
+-- Altered a table to add a column
+
+SQL> alter table students
+  2  add  crs_id number;
+
+Table altered.
+
+SQL> desc students
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ STUDENT_ID                                NOT NULL NUMBER
+ FIRST_NAME                                         VARCHAR2(20)
+ LAST_NAME                                          VARCHAR2(20)
+ EMAIL                                              VARCHAR2(20)
+ REG_NUMBER                                         VARCHAR2(20)
+ AGE                                                NUMBER
+ CRS_ID                                             NUMBER
+
+SQL> alter table students
+  2  add     constraint course_id_fk foreign key(crs_id) references courses(crs_id);
+
+Table altered.
+
+
+
+
+SQL> desc courses
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CRS_ID                                    NOT NULL NUMBER(6)
+ CRS_NAME                                  NOT NULL VARCHAR2(30)
+ DEPT_ID                                            NUMBER(6)
+
+
+SQL> insert into courses values (101, 'BSc Computer Science', 1);
+
+1 row created.
+
+SQL> insert into courses values (102, 'BSc Data Science', 1);
+
+1 row created.
+
+SQL> insert into courses values (201, 'BCom Finance', 2);
+
+1 row created.
+
+SQL> insert into courses values (202, 'BCom Marketing', 2);
+
+1 row created.
+
+SQL> insert into courses values (301, 'BEng Mechanical', 3);
+
+1 row created.
+
+SQL> insert into courses values (302, 'BEng Civil', 3);
+
+1 row created.
+
+SQL> insert into courses values (401, 'BSc Nursing', 4);
+
+1 row created.
+
+SQL> commit;
+
+Commit complete.
+
+
+
+SQL> insert into lecturers values (1, 'Ike', 'Njoroge', 'njoroge@uni.ac.ke', to_date('1975-05-12','YYYY-MM-DD'));
+
+1 row created.
+
+SQL> insert into lecturers values (2, 'Lia', 'Mwangi', 'lia.mwangi@uni.ac.ke', to_date('1980-07-20','YYYY-MM-DD'));
+
+1 row created.
+
+SQL> insert into lecturers values (3, 'Sam', 'Kimani', 'sam.kimani@uni.ac.ke', to_date('1982-02-15','YYYY-MM-DD'));
+
+1 row created.
+
+SQL> insert into lecturers values (4, 'John', 'Mutua', 'john.mutua@uni.ac.ke', to_date('1978-11-10','YYYY-MM-DD'));
+
+1 row created.
+
+
+
+SQL> insert into lecturers values (5, 'Mary', 'Chebet', 'mry.chebet@uni.ac.ke', to_date('1985-08-25','YYYY-MM-DD'));
+
+1 row created.
+
+
+SQL> insert into lecturers values (6, 'Paul', 'Ochieng', 'ochieng@uni.ac.ke', to_date('1979-03-05','YYYY-MM-DD'));
+
+1 row created.
+
+
+SQL> insert into lecturers values (7, 'Grace', 'Wambui', 'grc.wambui@uni.ac.ke', to_date('1983-09-18','YYYY-MM-DD'));
+
+1 row created.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> insert into units values (1001, 'Programming 101', 'CS101', 101, 1);
+
+1 row created.
+
+SQL> insert into units values (1002, 'Data Structures', 'CS102', 102, 2);
+
+1 row created.
+
+SQL> DESC UNITS;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ UNIT_ID                                   NOT NULL NUMBER
+ UNIT_NAME                                          VARCHAR2(20)
+ UNIT_CODE                                          VARCHAR2(20)
+ CRS_ID                                             NUMBER
+ LEC_ID                                             NUMBER
+
+SQL> insert into units values (1003, 'Financial Accounting', 'BA101', 201, 3);
+
+1 row created.
+
+SQL> insert into units values (1004, 'Marketing Principles', 'BA102', 202, 4);
+
+1 row created.
+
+SQL> insert into units values (1005, 'Mechanics 1', 'ENG101', 301, 5);
+
+1 row created.
+
+SQL> insert into units values (1006, 'Structural Analysis', 'ENG102', 302, 6);
+
+1 row created.
+
+
+SQL> insert into units values (1007, 'Anatomy  Physiology', 'NU101', 401, 7);
+
+1 row created.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT * FROM UNITS;
+
+   UNIT_ID UNIT_NAME            UNIT_CODE                CRS_ID     LEC_ID      
+---------- -------------------- -------------------- ---------- ----------      
+      1001 Programming 101      CS101                       101          1      
+      1002 Data Structures      CS102                       102          2      
+      1003 Financial Accounting BA101                       201          3      
+      1004 Marketing Principles BA102                       202          4      
+      1005 Mechanics 1          ENG101                      301          5      
+      1006 Structural Analysis  ENG102                      302          6      
+      1007 Anatomy  Physiology  NU101                       401          7      
+
+7 rows selected.
+
+SQL> insert into students values (1, 'Alice', 'Wanjiru', 'Wanjiru@s.uni.ac.ke', 'CS2026-001', 20, 101);
+
+1 row created.
+
+-- ==========
+---- altered a table also to add  the varchar value
+SQL> ALTER TABLE STUDENTS
+  2  MODIFY EMAIL VARCHAR2(50);
+
+Table altered.
+-- ==========
+SQL> insert into students values (2, 'Brian', 'Kamau', 'brian.kamau@student.uni.ac.ke', 'CS2026-002', 21, 101);
+
+1 row created.
+
+SQL> insert into students values (3, 'Catherine', 'Njeri', 'catherine.njeri@student.uni.ac.ke', 'CS2026-003', 19, 102);
+
+1 row created.
+
+SQL> insert into students values (4, 'David', 'Mwangi', 'david.mwangi@student.uni.ac.ke', 'CS2026-004', 22, 102);
+
+1 row created.
+
+SQL> insert into students values (5, 'Evelyn', 'Omondi', 'evelyn.omondi@student.uni.ac.ke', 'BA2026-001', 23, 201);
+
+1 row created.
+
+SQL> insert into students values (6, 'Francis', 'Kiptoo', 'francis.kiptoo@student.uni.ac.ke', 'BA2026-002', 21, 201);
+
+1 row created.
+
+SQL> insert into students values (7, 'Grace', 'Achieng', 'grace.achieng@student.uni.ac.ke', 'BA2026-003', 20, 202);
+
+1 row created.
+
+SQL> insert into students values (8, 'Henry', 'Odhiambo', 'henry.odhiambo@student.uni.ac.ke', 'BA2026-004', 22, 202);
+
+1 row created.
+
+SQL> insert into students values (9, 'Ivy', 'Ndegwa', 'ivy.ndegwa@student.uni.ac.ke', 'ENG2026-001', 21, 301);
+
+1 row created.
+
+SQL> insert into students values (10, 'James', 'Muthoni', 'james.muthoni@student.uni.ac.ke', 'ENG2026-002', 22, 301);
+
+1 row created.
+
+SQL> insert into students values (11, 'Kevin', 'Maina', 'kevin.maina@student.uni.ac.ke', 'ENG2026-003', 20, 302);
+
+1 row created.
+
+SQL> insert into students values (12, 'Lilian', 'Wanjiku', 'lilian.wanjiku@student.uni.ac.ke', 'ENG2026-004', 23, 302);
+
+1 row created.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> insert into students values (13, 'Mary', 'Nyambura', 'mary.nyambura@student.uni.ac.ke', 'NU2026-001', 21, 401);
+
+1 row created.
+
+SQL> insert into students values (14, 'Nancy', 'Karanja', 'nancy.karanja@student.uni.ac.ke', 'NU2026-002', 22, 401);
+
+1 row created.
+
+SQL> insert into students values (15, 'Oscar', 'Mwangi', 'oscar.mwangi@student.uni.ac.ke', 'NU2026-003', 20, 401);
+
+1 row created.
+
+SQL> insert into students values (16, 'Peter', 'Chege', 'peter.chege@student.uni.ac.ke', 'CS2026-005', 21, 101);
+
+1 row created.
+
+SQL> insert into students values (17, 'Quinn', 'Njuguna', 'quinn.njuguna@student.uni.ac.ke', 'BA2026-005', 22, 201);
+
+1 row created.
+
+SQL> insert into students values (18, 'Rachel', 'Kimathi', 'rachel.kimathi@student.uni.ac.ke', 'ENG2026-005', 23, 301);
+
+1 row created.
+ 
+SQL> insert into students values (19, 'Stephen', 'Gitau', 'stephen.gitau@student.uni.ac.ke', 'ED2026-001', 34,302);
+
+1 row created.
+
+SQL> insert into students values (20, 'Tina', 'Wambui', 'tina.wambui@student.uni.ac.ke', 'NU2026-004', 23,401);
+
+1 row created.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SPOOL OFF;
+
+

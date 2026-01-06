@@ -1,0 +1,90 @@
+SQL> select * from students where age>21;
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+         4 David                Mwangi                                          
+david.mwangi@student.uni.ac.ke                     CS2026-004                   
+        22        102                                                           
+                                                                                
+         8 Henry                Odhiambo                                        
+henry.odhiambo@student.uni.ac.ke                   BA2026-004                   
+        22        202                                                           
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+                                                                                
+        10 James                Muthoni                                         
+james.muthoni@student.uni.ac.ke                    ENG2026-002                  
+        22        301                                                           
+                                                                                
+        14 Nancy                Karanja                                         
+nancy.karanja@student.uni.ac.ke                    NU2026-002                   
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+        22        401                                                           
+                                                                                
+        17 Quinn                Njuguna                                         
+quinn.njuguna@student.uni.ac.ke                    BA2026-005                   
+        22        201                                                           
+                                                                                
+
+SQL> select * from students where crs_id = 101;
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+         1 Alice                Wanjiru                                         
+Wanjiru@s.uni.ac.ke                                CS2026-001                   
+        20        101                                                           
+                                                                                
+         2 Brian                Kamau                                           
+brian.kamau@student.uni.ac.ke                      CS2026-002                   
+        21        101                                                           
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+                                                                                
+        16 Peter                Chege                                           
+peter.chege@student.uni.ac.ke                      CS2026-005                   
+        21        101                                                           
+                                                                                
+
+SQL> -- we can use operators or string comparison;;
+SQL> select * from lecturers where first_name='Ann';
+
+no rows selected
+
+SQL> select * from students where first_name='Peter';
+
+STUDENT_ID FIRST_NAME           LAST_NAME                                       
+---------- -------------------- --------------------                            
+EMAIL                                              REG_NUMBER                   
+-------------------------------------------------- --------------------         
+       AGE     CRS_ID                                                           
+---------- ----------                                                           
+        16 Peter                Chege                                           
+peter.chege@student.uni.ac.ke                      CS2026-005                   
+        21        101                                                           
+                                                                                
+
+SQL> spool off

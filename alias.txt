@@ -1,0 +1,31 @@
+SQL> -- a temporary name
+SQL> select first_name "Names" from lecturers;
+
+Names                                                                           
+--------------------                                                            
+Ike                                                                             
+Lia                                                                             
+Sam                                                                             
+John                                                                            
+Mary                                                                            
+Paul                                                                            
+Grace                                                                           
+
+7 rows selected.
+
+SQL> select first_name  AS "Name" from lecturers;
+
+Name                                                                            
+--------------------                                                            
+Ike                                                                             
+Lia                                                                             
+Sam                                                                             
+John                                                                            
+Mary                                                                            
+Paul                                                                            
+Grace                                                                           
+
+7 rows selected.
+
+SQL> -- CAN USE AS or not; either can work
+SQL> spool off
